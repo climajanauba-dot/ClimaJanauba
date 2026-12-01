@@ -65,7 +65,7 @@
     <main class="w-full px-gutter max-w-container-max-width mx-auto pt-8 pb-10 flex-1">
 
         <!-- =====================================================
-             FILTRO UNIVERSAL DE ANÁLISES
+             FILTRO UNIVERSAL DE ANÁLISES (IGUAL AO HISTÓRICO)
         ====================================================== -->
         <section class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-5 mb-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
@@ -80,22 +80,32 @@
                             class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
                         <option value="24h">Últimas 24 horas</option>
                         <option value="7d">Últimos 7 dias</option>
-                        <option value="dia">Dia específico</option>
+                        <option value="personalizado">Personalizado</option>
                     </select>
                 </div>
 
-                <!-- DIA ESPECÍFICO -->
-                <div class="md:col-span-3 hidden" id="wrapDiaEspecifico">
-                    <label for="diaEspecifico"
+                <!-- DATA INICIAL -->
+                <div class="md:col-span-3">
+                    <label for="dataInicial"
                            class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest mb-2 block">
-                        Dia Específico
+                        Data Inicial
                     </label>
-                    <input id="diaEspecifico" type="date"
+                    <input id="dataInicial" type="date" disabled
+                           class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
+                </div>
+
+                <!-- DATA FINAL -->
+                <div class="md:col-span-3">
+                    <label for="dataFinal"
+                           class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest mb-2 block">
+                        Data Final
+                    </label>
+                    <input id="dataFinal" type="date" disabled
                            class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
                 </div>
 
                 <!-- BOTÃO -->
-                <div class="md:col-span-3 md:col-start-10">
+                <div class="md:col-span-3">
                     <button id="btnAplicarFiltroAnalise" type="button"
                             class="w-full bg-secondary text-white rounded-lg h-10 font-bold hover:opacity-90 flex items-center justify-center gap-2 shadow-sm">
                         <span class="material-symbols-outlined text-base">filter_alt</span>
@@ -139,8 +149,18 @@
                         Últimas 24h
                     </span>
                 </div>
-                <div class="h-72">
+                <div class="h-72 relative">
                     <canvas id="mainTempChart"></canvas>
+                    <div id="emptyTempChart"
+                         class="hidden absolute inset-0 flex flex-col items-center justify-center text-center bg-error-container/30 rounded-xl border border-error/20 p-6">
+                        <span class="material-symbols-outlined text-4xl text-error mb-2">error</span>
+                        <p id="emptyTempMsg" class="font-bold text-sm text-error">
+                            Nenhum lançamento encontrado no período selecionado.
+                        </p>
+                        <p class="text-xs text-on-surface-variant mt-1">
+                            Não foi possível gerar o gráfico. Selecione outro período ou intervalo de datas.
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -170,8 +190,18 @@
             <!-- Gráfico de Chuva -->
             <div class="bg-surface-container-lowest p-6 rounded-2xl soft-shadow border border-outline-variant/20">
                 <h4 class="text-md font-black text-primary uppercase mb-6">Volume de Chuva no Período</h4>
-                <div class="h-64">
+                <div class="h-64 relative">
                     <canvas id="rainBarChart"></canvas>
+                    <div id="emptyRainChart"
+                         class="hidden absolute inset-0 flex flex-col items-center justify-center text-center bg-error-container/30 rounded-xl border border-error/20 p-6">
+                        <span class="material-symbols-outlined text-4xl text-error mb-2">cloud_off</span>
+                        <p id="emptyRainMsg" class="font-bold text-sm text-error">
+                            Nenhum lançamento encontrado no período selecionado.
+                        </p>
+                        <p class="text-xs text-on-surface-variant mt-1">
+                            Não foi possível gerar o gráfico de precipitação.
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -208,7 +238,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
-            getDatabase, ref, query, limitToLast, onValue
+            getDatabase, ref, onValue
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
@@ -224,21 +254,35 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        let todasLeituras = [];      // todas as leituras do Firebase (ordenadas)
+        let todasLeituras = [];      // todas as leituras válidas do Firebase (ordenadas)
         let dadosAnalise = [];       // leituras filtradas (usadas nos cards/exports)
 
         /*
         ============================================================
-        UTILITÁRIOS DE DATA
+        UTILITÁRIOS DE DATA E NÚMEROS
         ============================================================
         */
         function timestampParaMs(ts) {
+            if (ts === null || ts === undefined || ts === "") return null;
+
             const n = Number(ts);
-            if (n >= 1e9) {
+            if (Number.isFinite(n) && n >= 1e9) {
                 return n < 1e12 ? n * 1000 : n;
             }
-            // Não gera datas sintéticas: descarta registros com timestamp inválido
+
+            if (typeof ts === "string") {
+                const parsed = Date.parse(ts);
+                if (Number.isFinite(parsed) && parsed >= 1e9) {
+                    return parsed;
+                }
+            }
+
             return null;
+        }
+
+        function toNum(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : 0;
         }
 
         function formatarHora(dataMs) {
@@ -247,12 +291,19 @@
 
         function formatarDataHora(dataMs) {
             return new Date(dataMs).toLocaleString("pt-BR", {
-                day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+                day: "2-digit", month: "2-digit", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
             });
         }
 
         function formatarDiaMes(dataMs) {
             return new Date(dataMs).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+        }
+
+        function formatarDataInputBR(dateStr) {
+            if (!dateStr) return "—";
+            const [ano, mes, dia] = dateStr.split("-");
+            return `${dia}/${mes}/${ano}`;
         }
 
         function chaveDia(dataMs) {
@@ -312,7 +363,8 @@
         GRÁFICOS
         ============================================================
         */
-        const ctxT = document.getElementById('mainTempChart').getContext('2d');
+        const canvasT = document.getElementById('mainTempChart');
+        const ctxT = canvasT.getContext('2d');
         const gradT = ctxT.createLinearGradient(0, 0, 0, 300);
         gradT.addColorStop(0, '#ba1a1a22');
         gradT.addColorStop(1, '#ba1a1a00');
@@ -334,6 +386,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: false,
                 plugins: {
                     legend: { display: false },
                     tooltip: {
@@ -354,7 +407,8 @@
             }
         });
 
-        const ctxC = document.getElementById('rainBarChart').getContext('2d');
+        const canvasC = document.getElementById('rainBarChart');
+        const ctxC = canvasC.getContext('2d');
         const gradC = ctxC.createLinearGradient(0, 0, 0, 300);
         gradC.addColorStop(0, '#1e3a8a');
         gradC.addColorStop(1, '#3b82f6');
@@ -369,6 +423,7 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: false,
                 plugins: {
                     legend: { display: false },
                     datalabels: {
@@ -388,27 +443,29 @@
 
         /*
         ============================================================
-        CONTROLE DO FILTRO
+        CONTROLE DO FILTRO (IGUAL AO HISTÓRICO)
         ============================================================
         */
         const periodoAnalise = document.getElementById("periodoAnalise");
-        const diaEspecifico = document.getElementById("diaEspecifico");
-        const wrapDiaEspecifico = document.getElementById("wrapDiaEspecifico");
+        const dataInicial = document.getElementById("dataInicial");
+        const dataFinal = document.getElementById("dataFinal");
         const infoFiltroAnalise = document.getElementById("infoFiltroAnalise");
         const labelPeriodoGrafico = document.getElementById("labelPeriodoGrafico");
 
+        const emptyTempChart = document.getElementById("emptyTempChart");
+        const emptyTempMsg = document.getElementById("emptyTempMsg");
+        const emptyRainChart = document.getElementById("emptyRainChart");
+        const emptyRainMsg = document.getElementById("emptyRainMsg");
+
         function atualizarCamposFiltro() {
-            const v = periodoAnalise.value;
-            if (v === "dia") {
-                wrapDiaEspecifico.classList.remove("hidden");
-                // Se ainda não tem data, preenche com a data da última leitura válida
-                if (!diaEspecifico.value && todasLeituras.length) {
-                    const d = new Date(todasLeituras[todasLeituras.length - 1].dataMs);
-                    const pad = n => String(n).padStart(2, "0");
-                    diaEspecifico.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-                }
+            if (periodoAnalise.value === "personalizado") {
+                dataInicial.disabled = false;
+                dataFinal.disabled = false;
             } else {
-                wrapDiaEspecifico.classList.add("hidden");
+                dataInicial.disabled = true;
+                dataFinal.disabled = true;
+                dataInicial.value = "";
+                dataFinal.value = "";
             }
         }
 
@@ -417,54 +474,104 @@
             aplicarFiltro();
         });
 
-        diaEspecifico.addEventListener("change", aplicarFiltro);
+        /*
+        ============================================================
+        FILTRAGEM REAL PELO TEMPO ATUAL (Date.now()) OU INTERVALO
+        ============================================================
+        */
+        function obterResultadoFiltro() {
+            const v = periodoAnalise.value;
+            const agora = Date.now();
+
+            if (v === "24h") {
+                const limite = agora - (24 * 60 * 60 * 1000);
+                const dados = todasLeituras.filter(d => d.dataMs >= limite);
+                return {
+                    erro: dados.length === 0 ? "Erro: nenhum lançamento encontrado nas últimas 24 horas." : null,
+                    dados
+                };
+            }
+
+            if (v === "7d") {
+                const limite = agora - (7 * 24 * 60 * 60 * 1000);
+                const dados = todasLeituras.filter(d => d.dataMs >= limite);
+                return {
+                    erro: dados.length === 0 ? "Erro: nenhum lançamento encontrado nos últimos 7 dias." : null,
+                    dados
+                };
+            }
+
+            if (v === "personalizado") {
+                if (!dataInicial.value || !dataFinal.value) {
+                    return {
+                        erro: "Selecione a data inicial e a data final para gerar a análise.",
+                        dados: []
+                    };
+                }
+
+                const inicio = inicioDoDia(dataInicial.value);
+                const fim = fimDoDia(dataFinal.value);
+
+                if (inicio > fim) {
+                    return {
+                        erro: "Erro: a data inicial não pode ser posterior à data final.",
+                        dados: []
+                    };
+                }
+
+                const dados = todasLeituras.filter(d => d.dataMs >= inicio && d.dataMs <= fim);
+                return {
+                    erro: dados.length === 0
+                        ? `Erro: nenhum lançamento encontrado entre ${formatarDataInputBR(dataInicial.value)} e ${formatarDataInputBR(dataFinal.value)}.`
+                        : null,
+                    dados
+                };
+            }
+
+            return { erro: null, dados: todasLeituras };
+        }
 
         /*
         ============================================================
-        FILTRAGEM
+        EXIBIÇÃO DE ESTADO VAZIO / ERRO NOS GRÁFICOS
         ============================================================
         */
-        
-        function obterDadosFiltrados() {
-            const v = periodoAnalise.value;
+        function mostrarErroNosGraficos(mensagem) {
+            ["temp-media", "temp-maxima", "temp-minima", "chuva-mes"].forEach(id => {
+                document.getElementById(id).innerText = "—";
+            });
+            document.getElementById('resumo-temp').innerText = "—";
+            document.getElementById('resumo-umidade').innerText = "—";
+            document.getElementById('resumo-pressao').innerText = "—";
 
-             if (!todasLeituras.length) return [];
+            // Limpa os dados e oculta os canvas para os gráficos não se constituírem
+            chartT.data.labels = [];
+            chartT.data.datasets[0].data = [];
+            chartT.update('none');
+            canvasT.classList.add("hidden");
 
-      // Última leitura registrada no Firebase
-            const ultimaLeitura = todasLeituras[todasLeituras.length - 1].dataMs;
+            chartC.data.labels = [];
+            chartC.data.datasets[0].data = [];
+            chartC.update('none');
+            canvasC.classList.add("hidden");
 
-             if (v === "24h") {
-                const limite = ultimaLeitura - 24 * 60 * 60 * 1000;
+            emptyTempMsg.textContent = mensagem;
+            emptyRainMsg.textContent = mensagem;
+            emptyTempChart.classList.remove("hidden");
+            emptyRainChart.classList.remove("hidden");
 
-            return todasLeituras.filter(d =>
-             d.dataMs >= limite && d.dataMs <= ultimaLeitura
-              );
-             }
+            infoFiltroAnalise.textContent = mensagem;
+            infoFiltroAnalise.className = "mt-3 text-xs text-error font-bold";
 
-             if (v === "7d") {
-                   const limite = ultimaLeitura - 7 * 24 * 60 * 60 * 1000;
+            dadosAnalise = [];
+        }
 
-                    return todasLeituras.filter(d =>
-                     d.dataMs >= limite && d.dataMs <= ultimaLeitura
-                  );
-             }
-
-            if (v === "dia") {
-                 if (!diaEspecifico.value) return [];
-
-                const ini = inicioDoDia(diaEspecifico.value);
-                const fim = fimDoDia(diaEspecifico.value);
-
-                return todasLeituras.filter(d =>
-                    d.dataMs >= ini && d.dataMs <= fim
-              );
-            }
-
-    return todasLeituras;
-}
-
-     
-   
+        function ocultarErroNosGraficos() {
+            emptyTempChart.classList.add("hidden");
+            emptyRainChart.classList.add("hidden");
+            canvasT.classList.remove("hidden");
+            canvasC.classList.remove("hidden");
+        }
 
         /*
         ============================================================
@@ -472,37 +579,32 @@
         ============================================================
         */
         function aplicarFiltro() {
-            const filtrados = obterDadosFiltrados();
             const v = periodoAnalise.value;
 
             // Label do gráfico (canto superior direito)
-            if (v === "24h") labelPeriodoGrafico.textContent = "Últimas 24h";
-            else if (v === "7d") labelPeriodoGrafico.textContent = "Últimos 7 dias";
-            else if (v === "dia") labelPeriodoGrafico.textContent = diaEspecifico.value ? `Dia ${formatarDiaMes(inicioDoDia(diaEspecifico.value))}` : "Dia específico";
+            if (v === "24h") {
+                labelPeriodoGrafico.textContent = "Últimas 24h";
+            } else if (v === "7d") {
+                labelPeriodoGrafico.textContent = "Últimos 7 dias";
+            } else if (v === "personalizado") {
+                labelPeriodoGrafico.textContent = (dataInicial.value && dataFinal.value)
+                    ? `${formatarDataInputBR(dataInicial.value)} — ${formatarDataInputBR(dataFinal.value)}`
+                    : "Período personalizado";
+            }
 
-            if (!filtrados.length) {
-                infoFiltroAnalise.textContent = "Nenhum dado no período selecionado.";
-                infoFiltroAnalise.className = "mt-3 text-xs text-red-600 font-bold";
-
-                ["temp-media", "temp-maxima", "temp-minima", "chuva-mes"].forEach(id => {
-                    document.getElementById(id).innerText = "—";
-                });
-                document.getElementById('resumo-temp').innerText = "—";
-                document.getElementById('resumo-umidade').innerText = "—";
-                document.getElementById('resumo-pressao').innerText = "—";
-
-                chartT.data.labels = [];
-                chartT.data.datasets[0].data = [];
-                chartT.update('none');
-
-                chartC.data.labels = [];
-                chartC.data.datasets[0].data = [];
-                chartC.update('none');
-
-                dadosAnalise = [];
+            if (!todasLeituras.length) {
+                mostrarErroNosGraficos("Erro: nenhum lançamento encontrado no banco de dados.");
                 return;
             }
 
+            const { erro, dados: filtrados } = obterResultadoFiltro();
+
+            if (erro || !filtrados.length) {
+                mostrarErroNosGraficos(erro || "Erro: nenhum dado encontrado no período selecionado.");
+                return;
+            }
+
+            ocultarErroNosGraficos();
             dadosAnalise = filtrados;
 
             // -------- Cards --------
@@ -538,28 +640,32 @@
                 `Média/Dia = média das médias diárias. Chuva = soma do período.`;
             infoFiltroAnalise.className = "mt-3 text-xs text-on-surface-variant";
 
-            // -------- Gráfico de temperatura (respeita filtro) --------
-            if (v === "24h" || v === "dia") {
+            // -------- Gráfico de temperatura --------
+            const mesmoDiaPersonalizado = v === "personalizado" && dataInicial.value === dataFinal.value;
+
+            if (v === "24h" || mesmoDiaPersonalizado) {
                 chartT.data.labels = filtrados.map(d => formatarHora(d.dataMs));
                 chartT.data.datasets[0].data = filtrados.map(d => Number(d.temperatura.toFixed(2)));
             } else {
                 chartT.data.labels = grupos.map(g => formatarDiaMes(g.dataMs));
                 chartT.data.datasets[0].data = grupos.map(g => Number(g.temperatura.toFixed(2)));
             }
+            chartT.resize();
             chartT.update('none');
 
             // -------- Gráfico de chuva (por dia) --------
             chartC.data.labels = grupos.map(g => formatarDiaMes(g.dataMs));
             chartC.data.datasets[0].data = grupos.map(g => Number(g.chuva.toFixed(1)));
+            chartC.resize();
             chartC.update('none');
         }
 
         /*
         ============================================================
-        FIREBASE REAL-TIME (limitToLast)
+        FIREBASE REAL-TIME
         ============================================================
         */
-        const leiturasRef = query(ref(db, 'leituras'), limitToLast(5000));
+        const leiturasRef = ref(db, 'leituras');
 
         onValue(leiturasRef, (snapshot) => {
             const data = snapshot.val();
@@ -578,18 +684,18 @@
                 if (!dataMs) return null;
 
                 return {
-                    dataMs: dataMs,
-                    temperatura: Number(item.temperatura ?? 0),
-                    umidade: Number(item.umidade ?? 0),
-                    pressao: Number(item.pressao ?? 0),
-                    chuva: Number(item.chuva ?? 0)
+                    dataMs,
+                    temperatura: toNum(item.temperatura),
+                    umidade: toNum(item.umidade),
+                    pressao: toNum(item.pressao),
+                    chuva: toNum(item.chuva)
                 };
             }).filter(item => item !== null).sort((a, b) => a.dataMs - b.dataMs);
 
-            // Preenche o campo "dia específico" com a data mais recente
-            atualizarCamposFiltro();
-
             aplicarFiltro();
+        }, (error) => {
+            console.error("Erro ao ler o Firebase:", error);
+            mostrarErroNosGraficos("Erro ao conectar ao banco de dados.");
         });
 
         document.getElementById("btnAplicarFiltroAnalise").addEventListener("click", aplicarFiltro);
@@ -614,7 +720,9 @@
             const v = periodoAnalise.value;
             if (v === "24h") return "Últimas 24 horas";
             if (v === "7d") return "Últimos 7 dias";
-            if (v === "dia") return `Dia ${diaEspecifico.value || "—"}`;
+            if (v === "personalizado") {
+                return `De ${formatarDataInputBR(dataInicial.value)} até ${formatarDataInputBR(dataFinal.value)}`;
+            }
             return "—";
         }
 
