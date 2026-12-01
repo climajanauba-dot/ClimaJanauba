@@ -688,7 +688,7 @@
                     temperatura: toNum(item.temperatura),
                     umidade: toNum(item.umidade),
                     pressao: toNum(item.pressao),
-                    chuva: toNum(item.chuva)
+                    chuva: toNum(item.mm)
                 };
             }).filter(item => item !== null).sort((a, b) => a.dataMs - b.dataMs);
 

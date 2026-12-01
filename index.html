@@ -290,35 +290,61 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // Referência para as leituras (pegando a mais recente)
-        const leiturasRef = query(ref(db, 'leituras'), limitToLast(1));
+        // Referência para as leituras (últimas 1440 leituras — cobre 24h se o envio for por minuto)
+        const leiturasRef = query(ref(db, 'leituras'), limitToLast(1440));
+
+        // Converte timestamp (segundos ou ms) para milissegundos, ou null se inválido
+        function timestampParaMs(ts) {
+            if (ts === null || ts === undefined || ts === "") return null;
+            const n = Number(ts);
+            if (Number.isFinite(n) && n >= 1e9) {
+                return n < 1e12 ? n * 1000 : n;
+            }
+            if (typeof ts === "string") {
+                const parsed = Date.parse(ts);
+                if (Number.isFinite(parsed) && parsed >= 1e9) return parsed;
+            }
+            return null;
+        }
 
         // Escuta os dados em tempo real
         onValue(leiturasRef, (snapshot) => {
             const data = snapshot.val();
-            if (data) {
-                // Como o Firebase gera IDs únicos, pegamos o valor do objeto
-                const id = Object.keys(data)[0];
-                const leitura = data[id];
+            if (!data) return;
 
-                // Atualiza os elementos do HTML usando os IDs que já estavam no seu código
-                if (leitura.temperatura) {
-                    document.getElementById('hero-temp').innerText = `${leitura.temperatura.toFixed(1)}°C`;
-                }
-                if (leitura.umidade) {
-                    document.getElementById('hero-umi').innerText = `${leitura.umidade.toFixed(0)}%`;
-                }
-                if (leitura.pressao) {
-                    document.getElementById('hero-pres').innerText = `${leitura.pressao.toFixed(0)} hPa`;
-                }
-                
-                // Nota: Seu ESP32 ainda não envia chuva, mas deixamos o ID pronto
-                if (leitura.chuva) {
-                    document.getElementById('hero-chuva').innerText = `${leitura.chuva} mm`;
-                }
+            const chaves = Object.keys(data);
 
-                console.log("Dados recebidos do ESP32:", leitura);
+            // A leitura mais recente é a última chave (o Firebase ordena por chave)
+            const leituraRecente = data[chaves[chaves.length - 1]];
+
+            // ---- Cards: Temperatura, Umidade, Pressão (última leitura) ----
+            if (leituraRecente.temperatura !== undefined) {
+                document.getElementById('hero-temp').innerText = `${Number(leituraRecente.temperatura).toFixed(1)}°C`;
             }
+            if (leituraRecente.umidade !== undefined) {
+                document.getElementById('hero-umi').innerText = `${Number(leituraRecente.umidade).toFixed(0)}%`;
+            }
+            if (leituraRecente.pressao !== undefined) {
+                document.getElementById('hero-pres').innerText = `${Number(leituraRecente.pressao).toFixed(0)} hPa`;
+            }
+
+            // ---- Card: Chuva (Hoje) = soma dos mm de todas as leituras do dia atual ----
+            const hoje = new Date();
+            const inicioDoDia = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).getTime();
+
+            let totalChuvaHoje = 0;
+            chaves.forEach(key => {
+                const item = data[key];
+                const dataMs = timestampParaMs(item.timestamp ?? item.data);
+                if (!dataMs) return;
+                if (dataMs >= inicioDoDia) {
+                    totalChuvaHoje += Number(item.mm ?? 0);
+                }
+            });
+
+            document.getElementById('hero-chuva').innerText = `${totalChuvaHoje.toFixed(1)} mm`;
+
+            console.log("Dados recebidos do ESP32:", leituraRecente);
         }, (error) => {
             console.error("Erro ao ler o Firebase:", error);
         });

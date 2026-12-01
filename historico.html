@@ -451,7 +451,7 @@
                 temperatura: Number(item.temperatura ?? 0),
                 umidade: Number(item.umidade ?? 0),
                 pressao: Number(item.pressao ?? 0),
-                chuva: Number(item.chuva ?? 0)   // valor por leitura (mm)
+                chuva: Number(item.mm ?? 0)   // valor por leitura (mm)
             };
         }).filter(item => item !== null);
 
