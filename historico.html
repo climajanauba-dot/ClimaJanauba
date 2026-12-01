@@ -363,7 +363,57 @@
 
     </div>
 
+
+
+    <!-- =====================================================
+         PAGINAÇÃO
+    ===================================================== -->
+
+    <div id="paginacao" class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 mb-4">
+
+        <div id="paginacao-info" class="text-sm text-on-surface-variant">
+            <!-- Preenchido via JS -->
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="btnPrimeira" type="button"
+                    class="px-3 py-2 rounded-lg border border-outline-variant text-sm font-bold hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-base align-middle">first_page</span>
+            </button>
+            <button id="btnAnterior" type="button"
+                    class="px-3 py-2 rounded-lg border border-outline-variant text-sm font-bold hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-base align-middle">chevron_left</span>
+            </button>
+            <span id="paginacao-paginas" class="px-4 py-2 text-sm font-bold text-primary">
+                <!-- Preenchido via JS -->
+            </span>
+            <button id="btnProxima" type="button"
+                    class="px-3 py-2 rounded-lg border border-outline-variant text-sm font-bold hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-base align-middle">chevron_right</span>
+            </button>
+            <button id="btnUltima" type="button"
+                    class="px-3 py-2 rounded-lg border border-outline-variant text-sm font-bold hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-base align-middle">last_page</span>
+            </button>
+        </div>
+    </div>
+
 </main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="bg-surface-container-low border-t border-outline-variant py-8 mt-10">
+    <div class="max-w-container-max-width mx-auto px-gutter flex flex-col md:flex-row justify-between items-center text-on-surface-variant text-xs italic">
+        <p>© 2026 ClimaJanaúba - Monitoramento Climático Inteligente. Todos os direitos reservados.</p>
+        <div class="flex gap-4">
+            <a href="#" class="hover:text-primary transition-colors">PRIVACIDADE</a>
+            <a href="https://www.ifnmg.edu.br/" class="hover:text-primary transition-colors">IFNMG</a>
+        </div>
+    </div>
+</footer>
 
 
 
@@ -395,6 +445,11 @@
     let dadosMeteorologicos = [];
     let dadosExibidos = [];
 
+    // Paginação
+    const REGISTROS_POR_PAGINA = 30;
+    let paginaAtual = 1;
+    let totalPaginas = 1;
+
     /*
     ============================================================
     ELEMENTOS DA PÁGINA
@@ -406,6 +461,14 @@
     const btnFiltrar = document.getElementById("btnFiltrar");
     const tabela = document.getElementById("firebase-history");
     const resultInfo = document.getElementById("result-info");
+
+    // Elementos de paginação
+    const paginacaoInfo = document.getElementById("paginacao-info");
+    const paginacaoPaginas = document.getElementById("paginacao-paginas");
+    const btnPrimeira = document.getElementById("btnPrimeira");
+    const btnAnterior = document.getElementById("btnAnterior");
+    const btnProxima = document.getElementById("btnProxima");
+    const btnUltima = document.getElementById("btnUltima");
 
     /*
     ============================================================
@@ -532,8 +595,7 @@
 
     /*
     ============================================================
-    RENDERIZAR TABELA
-    A coluna "Chuva (mm)" mostra o valor por leitura direto.
+    RENDERIZAR TABELA (com paginação de 50 registros)
     ============================================================
     */
     function renderizarTabela(dados) {
@@ -551,13 +613,27 @@
                         </div>
                     </td>
                 </tr>`;
+            totalPaginas = 1;
+            paginaAtual = 1;
+            atualizarPaginacao();
             return;
         }
 
         // Ordena do mais recente para o mais antigo
         dados.sort((a, b) => b.data - a.data);
 
-        dados.forEach(dado => {
+        // Calcula paginação
+        totalPaginas = Math.ceil(dados.length / REGISTROS_POR_PAGINA);
+
+        // Garante que páginaAtual está dentro dos limites
+        if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
+        if (paginaAtual < 1) paginaAtual = 1;
+
+        const inicio = (paginaAtual - 1) * REGISTROS_POR_PAGINA;
+        const fim = inicio + REGISTROS_POR_PAGINA;
+        const dadosPagina = dados.slice(inicio, fim);
+
+        dadosPagina.forEach(dado => {
             const status = determinarStatus(dado);
             const linha = document.createElement("tr");
             linha.className = "hover:bg-surface-container-low transition-colors";
@@ -574,6 +650,36 @@
                 </td>`;
             tabela.appendChild(linha);
         });
+
+        atualizarPaginacao();
+    }
+
+    /*
+    ============================================================
+    ATUALIZAR CONTROLES DE PAGINAÇÃO
+    ============================================================
+    */
+    function atualizarPaginacao() {
+        if (dadosExibidos.length === 0) {
+            paginacaoInfo.textContent = "Nenhum registro para exibir.";
+            paginacaoPaginas.textContent = "—";
+            btnPrimeira.disabled = true;
+            btnAnterior.disabled = true;
+            btnProxima.disabled = true;
+            btnUltima.disabled = true;
+            return;
+        }
+
+        const inicio = (paginaAtual - 1) * REGISTROS_POR_PAGINA + 1;
+        const fim = Math.min(paginaAtual * REGISTROS_POR_PAGINA, dadosExibidos.length);
+
+        paginacaoInfo.textContent = `Exibindo ${inicio}–${fim} de ${dadosExibidos.length} registro(s).`;
+        paginacaoPaginas.textContent = `Página ${paginaAtual} de ${totalPaginas}`;
+
+        btnPrimeira.disabled = paginaAtual === 1;
+        btnAnterior.disabled = paginaAtual === 1;
+        btnProxima.disabled = paginaAtual === totalPaginas;
+        btnUltima.disabled = paginaAtual === totalPaginas;
     }
 
     /*
@@ -582,6 +688,7 @@
     ============================================================
     */
     function aplicarFiltro() {
+        paginaAtual = 1; // Reseta para a primeira página ao filtrar
         const agora = Date.now();
         let dadosFiltrados = [];
 
@@ -745,6 +852,37 @@
     btnFiltrar.addEventListener("click", aplicarFiltro);
     document.getElementById("btnExportarCSV").addEventListener("click", exportarCSV);
     document.getElementById("btnExportarPDF").addEventListener("click", exportarPDF);
+
+    // ============================================================
+    // NAVEGAÇÃO DA PAGINAÇÃO
+    // ============================================================
+    btnPrimeira.addEventListener("click", () => {
+        if (paginaAtual > 1) {
+            paginaAtual = 1;
+            renderizarTabela(dadosExibidos);
+        }
+    });
+
+    btnAnterior.addEventListener("click", () => {
+        if (paginaAtual > 1) {
+            paginaAtual--;
+            renderizarTabela(dadosExibidos);
+        }
+    });
+
+    btnProxima.addEventListener("click", () => {
+        if (paginaAtual < totalPaginas) {
+            paginaAtual++;
+            renderizarTabela(dadosExibidos);
+        }
+    });
+
+    btnUltima.addEventListener("click", () => {
+        if (paginaAtual < totalPaginas) {
+            paginaAtual = totalPaginas;
+            renderizarTabela(dadosExibidos);
+        }
+    });
 </script>
 <!-- VLibras Widget -->
 <div vw class="enabled">
