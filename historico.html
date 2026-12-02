@@ -113,11 +113,20 @@
             cursor: not-allowed;
             opacity: 0.65;
         }
+
+        @media (max-width: 639px) {
+            .historico-table th,
+            .historico-table td {
+                padding: 0.75rem 0.625rem;
+                font-size: 0.75rem;
+                white-space: nowrap;
+            }
+        }
     </style>
 </head>
 
 
-<body class="bg-background text-on-surface">
+<body class="bg-background text-on-surface flex flex-col min-h-screen overflow-x-clip">
 
 <!-- =========================================================
      NAVBAR
@@ -125,7 +134,7 @@
 
 <header class="fixed top-0 left-0 w-full h-20 bg-surface/80 backdrop-blur-md border-b border-outline-variant z-[100]">
 
-    <nav class="flex justify-between items-center w-full px-gutter max-w-container-max-width mx-auto h-full">
+    <nav class="flex justify-between items-center w-full px-4 sm:px-gutter max-w-container-max-width mx-auto h-full">
 
         <div class="flex items-center gap-2">
 
@@ -135,7 +144,7 @@
                 eco
             </span>
 
-            <span class="text-headline-md font-bold text-primary">
+            <span class="text-xl sm:text-headline-md font-bold text-primary">
                 ClimaJanaúba
             </span>
 
@@ -174,7 +183,23 @@
 
         </div>
 
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-primary hover:bg-surface-container-low transition-colors">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+
     </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-outline-variant shadow-lg px-4 py-4">
+        <div class="flex flex-col gap-1 text-sm">
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="index.html">Home</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="dashboards.html">Dashboard</a>
+            <a class="font-label-md bg-secondary/10 text-secondary font-bold rounded-lg px-3 py-2.5" href="historico.html">Histórico</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="alertas.html">Alertas</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="analises.html">Análises</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="documentacao.html">Sobre</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="equipe.html">Contato</a>
+        </div>
+    </div>
 
 </header>
 
@@ -187,18 +212,18 @@
      CONTEÚDO PRINCIPAL
 ========================================================= -->
 
-<main class="max-w-container-max-width mx-auto p-10">
+<main class="max-w-container-max-width mx-auto px-4 py-6 sm:p-6 md:p-10 w-full flex-1">
 
 
     <!-- CABEÇALHO -->
 
-    <header class="mb-8">
+    <header class="mb-6 sm:mb-8">
 
-        <h1 class="text-4xl font-black text-primary">
+        <h1 class="text-3xl sm:text-4xl font-black text-primary">
             Histórico de Dados
         </h1>
 
-        <p class="text-on-surface-variant">
+        <p class="text-sm sm:text-base text-on-surface-variant">
             Consulte e filtre os dados coletados pela estação.
         </p>
 
@@ -209,14 +234,14 @@
          FILTROS
     ====================================================== -->
 
-    <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-6 mb-8">
+    <section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-4 sm:p-6 mb-6 sm:mb-8">
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
 
 
             <!-- PERÍODO -->
 
-            <div class="md:col-span-3">
+            <div class="md:col-span-3 min-w-0">
 
                 <label for="periodo"
                        class="text-xs font-bold text-on-surface-variant uppercase mb-2 block">
@@ -238,7 +263,7 @@
 
             <!-- DATA INICIAL -->
 
-            <div class="md:col-span-3">
+            <div class="md:col-span-3 min-w-0">
 
                 <label for="dataInicial"
                        class="text-xs font-bold text-on-surface-variant uppercase mb-2 block">
@@ -249,14 +274,14 @@
                 <input id="dataInicial"
                        type="date"
                        disabled
-                       class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
+                       class="w-full min-w-0 bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
 
             </div>
 
 
             <!-- DATA FINAL -->
 
-            <div class="md:col-span-3">
+            <div class="md:col-span-3 min-w-0">
 
                 <label for="dataFinal"
                        class="text-xs font-bold text-on-surface-variant uppercase mb-2 block">
@@ -267,7 +292,7 @@
                 <input id="dataFinal"
                        type="date"
                        disabled
-                       class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
+                       class="w-full min-w-0 bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
 
             </div>
 
@@ -329,7 +354,7 @@
 
         <div class="overflow-x-auto">
 
-            <table class="w-full text-left">
+            <table class="w-full text-left historico-table">
 
                 <thead class="bg-surface-container-low text-on-surface-variant text-xs uppercase font-bold">
 
@@ -371,11 +396,11 @@
 
     <div id="paginacao" class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-6 mb-4">
 
-        <div id="paginacao-info" class="text-sm text-on-surface-variant">
+        <div id="paginacao-info" class="text-sm text-on-surface-variant text-center sm:text-left">
             <!-- Preenchido via JS -->
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
             <button id="btnPrimeira" type="button"
                     class="px-3 py-2 rounded-lg border border-outline-variant text-sm font-bold hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
                 <span class="material-symbols-outlined text-base align-middle">first_page</span>
@@ -384,7 +409,7 @@
                     class="px-3 py-2 rounded-lg border border-outline-variant text-sm font-bold hover:bg-surface-container transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
                 <span class="material-symbols-outlined text-base align-middle">chevron_left</span>
             </button>
-            <span id="paginacao-paginas" class="px-4 py-2 text-sm font-bold text-primary">
+            <span id="paginacao-paginas" class="px-3 sm:px-4 py-2 text-sm font-bold text-primary">
                 <!-- Preenchido via JS -->
             </span>
             <button id="btnProxima" type="button"
@@ -406,7 +431,7 @@
      FOOTER
 ========================================================= -->
 <footer class="bg-surface-container-low border-t border-outline-variant py-8 mt-10">
-    <div class="max-w-container-max-width mx-auto px-gutter flex flex-col md:flex-row justify-between items-center text-on-surface-variant text-xs italic">
+    <div class="max-w-container-max-width mx-auto px-4 sm:px-gutter flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left text-on-surface-variant text-xs italic">
         <p>© 2026 ClimaJanaúba - Monitoramento Climático Inteligente. Todos os direitos reservados.</p>
         <div class="flex gap-4">
             <a href="#" class="hover:text-primary transition-colors">PRIVACIDADE</a>
@@ -595,7 +620,7 @@
 
     /*
     ============================================================
-    RENDERIZAR TABELA (com paginação de 50 registros)
+    RENDERIZAR TABELA (com paginação de 30 registros)
     ============================================================
     */
     function renderizarTabela(dados) {
@@ -883,6 +908,30 @@
             renderizarTabela(dadosExibidos);
         }
     });
+</script>
+<script>
+    (function () {
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('mobile-menu-icon');
+        if (!btn || !menu || !icon) return;
+        const closeMenu = () => {
+            menu.classList.add('hidden');
+            icon.textContent = 'menu';
+            btn.setAttribute('aria-expanded', 'false');
+        };
+        btn.addEventListener('click', () => {
+            const isOpen = !menu.classList.contains('hidden');
+            if (isOpen) closeMenu();
+            else {
+                menu.classList.remove('hidden');
+                icon.textContent = 'close';
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+        window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMenu(); });
+    })();
 </script>
 <!-- VLibras Widget -->
 <div vw class="enabled">

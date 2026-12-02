@@ -158,31 +158,47 @@
   </style>
 </head>
 
-<body class="bg-surface text-on-surface flex min-h-screen">
+<body class="bg-surface text-on-surface flex flex-col min-h-screen overflow-x-clip">
+  <!-- Header Section -->
+  <header class="fixed top-0 left-0 w-full h-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant z-[100]">
+    <nav class="flex justify-between items-center w-full px-4 sm:px-gutter max-w-container-max-width mx-auto h-full">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
+        <span class="text-xl sm:text-headline-md font-bold text-primary">ClimaJanaúba</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm absolute left-1/2 -translate-x-1/2">
+        <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+        <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="dashboards.html">Dashboard</a>
+        <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="historico.html">Histórico</a>
+        <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="alertas.html">Alertas</a>
+        <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="analises.html">Análises</a>
+        <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="documentacao.html">Sobre</a>
+        <a class="font-label-md text-secondary font-bold border-b-2 border-secondary pb-1" href="equipe.html">Contato</a>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-primary hover:bg-surface-container-low transition-colors">
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-outline-variant shadow-lg px-4 py-4">
+      <div class="flex flex-col gap-1 text-sm">
+        <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="index.html">Home</a>
+        <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="dashboards.html">Dashboard</a>
+        <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="historico.html">Histórico</a>
+        <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="alertas.html">Alertas</a>
+        <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="analises.html">Análises</a>
+        <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="documentacao.html">Sobre</a>
+        <a class="font-label-md bg-secondary/10 text-secondary font-bold rounded-lg px-3 py-2.5" href="equipe.html">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="h-20"></div>
+
   <!-- Main Content Area -->
-  <main class="max-w-container-max-width mx-auto p-10">
-    <!-- Header Section -->
-    <header class="fixed top-0 left-0 w-full h-20 bg-surface/95 backdrop-blur-md border-b border-outline-variant z-[100]">
-      <nav class="flex justify-between items-center w-full px-gutter max-w-container-max-width mx-auto h-full">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
-          <span class="text-headline-md font-bold text-primary">ClimaJanaúba</span>
-        </div>
-        <div class="hidden md:flex items-center gap-6 text-sm absolute left-1/2 -translate-x-1/2">
-          <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
-          <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="dashboards.html">Dashboard</a>
-          <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="historico.html">Histórico</a>
-          <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="alertas.html">Alertas</a>
-          <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="analises.html">Análises</a>
-          <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="documentacao.html">Sobre</a>
-          <a class="font-label-md text-secondary font-bold border-b-2 border-secondary pb-1" href="equipe.html">Contato</a>
-        </div>
-      
-      </nav>
-    </header>
+  <main class="w-full max-w-container-max-width mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-10 flex-1">
 
     <!-- Team Section -->
-    <section class="mb-16 mt-20">
+    <section class="mb-12 sm:mb-16">
       <div class="flex items-center gap-2 mb-6">
         <span class="material-symbols-outlined text-secondary">group</span>
         <h3 class="font-headline-md text-headline-md text-primary">Nossa Equipe</h3> 
@@ -266,13 +282,13 @@
       </div>
 
       <!-- Mentor Card -->
-      <div class="mt-8 p-4 bg-surface-container flex items-center gap-6 rounded-xl border border-outline-variant max-w-md mx-auto lg:mx-0">
-        <img class="w-16 h-16 rounded-full object-cover grayscale" src="img/perfilcarlos.png" alt="Foto de Perfil"/>
-        <div>
+      <div class="mt-8 p-4 sm:p-5 bg-surface-container flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-6 rounded-xl border border-outline-variant max-w-md mx-auto lg:mx-0">
+        <img class="w-16 h-16 rounded-full object-cover grayscale shrink-0" src="img/perfilcarlos.png" alt="Foto de Perfil"/>
+        <div class="min-w-0">
           <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Orientador</p>
           <h5 class="font-headline-sm text-headline-sm text-primary">Prof. Carlos Manuel Pereira da Costa Filho</h5>
-          <div class="flex items-center gap-2 mt-1">
-            <div class="w-6 h-6 bg-secondary flex items-center justify-center rounded">
+          <div class="flex items-center justify-center sm:justify-start gap-2 mt-1">
+            <div class="w-6 h-6 bg-secondary flex items-center justify-center rounded shrink-0">
               <span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'FILL' 1;">school</span>
             </div>
             <span class="font-label-md text-label-md text-on-surface">IFNMG - Campus Janaúba</span>
@@ -283,17 +299,17 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
       <!-- Contact Form INTEGRADO COM FORMSPREE -->
-      <div class="lg:col-span-7 bg-surface-container-lowest p-8 rounded-2xl custom-shadow">
-        <div class="flex items-center gap-2 mb-8">
+      <div class="lg:col-span-7 bg-surface-container-lowest p-5 sm:p-8 rounded-2xl custom-shadow">
+        <div class="flex items-center gap-2 mb-6 sm:mb-8">
           <span class="material-symbols-outlined text-secondary">edit_note</span>
-          <h3 class="font-headline-md text-headline-md text-primary">Envie uma mensagem</h3>
+          <h3 class="font-headline-md text-xl sm:text-headline-md text-primary">Envie uma mensagem</h3>
         </div>
         
         <!-- Action e Method adicionados para o Formspree -->
-        <form action="https://formspree.io/f/xjybzlly" method="POST" class="space-y-6" id="contactForm">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form action="https://formspree.io/f/xjybzlly" method="POST" class="space-y-5 sm:space-y-6" id="contactForm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div class="space-y-2">
               <label class="font-label-md text-label-md text-on-surface-variant">Nome</label>
               <!-- name="name" adicionado -->
@@ -310,7 +326,7 @@
             <!-- name="message" adicionado -->
             <textarea name="message" class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all resize-none" placeholder="Digite sua mensagem" rows="5" required></textarea>
           </div>
-          <button class="bg-secondary text-on-secondary px-8 py-3 rounded-lg font-label-md text-label-md font-bold hover:bg-on-secondary-fixed-variant transition-all flex items-center justify-center gap-2 group" type="submit">
+          <button class="w-full sm:w-auto bg-secondary text-on-secondary px-8 py-3 rounded-lg font-label-md text-label-md font-bold hover:bg-on-secondary-fixed-variant transition-all flex items-center justify-center gap-2 group" type="submit">
             Enviar mensagem
             <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">send</span>
           </button>
@@ -318,26 +334,26 @@
       </div>
 
       <!-- Contact Info & Map -->
-      <div class="lg:col-span-5 space-y-8">
-        <div class="bg-primary text-on-primary p-8 rounded-2xl custom-shadow space-y-6">
-          <h3 class="font-headline-md text-headline-md text-secondary-fixed">Informações</h3>
+      <div class="lg:col-span-5 space-y-6 sm:space-y-8">
+        <div class="bg-primary text-on-primary p-5 sm:p-8 rounded-2xl custom-shadow space-y-5 sm:space-y-6">
+          <h3 class="font-headline-md text-xl sm:text-headline-md text-secondary-fixed">Informações</h3>
           <div class="flex items-start gap-4">
-            <span class="material-symbols-outlined text-secondary-fixed-dim mt-1">location_on</span>
-            <div>
+            <span class="material-symbols-outlined text-secondary-fixed-dim mt-1 shrink-0">location_on</span>
+            <div class="min-w-0">
               <p class="font-label-sm text-label-sm text-on-primary/60 uppercase">Endereço</p>
               <p class="font-body-md text-body-md">IFNMG - Campus Janaúba<br />Rodovia MGT 122, km 155<br />Janaúba - MG, 39440-000</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
-            <span class="material-symbols-outlined text-secondary-fixed-dim mt-1">mail</span>
-            <div>
+            <span class="material-symbols-outlined text-secondary-fixed-dim mt-1 shrink-0">mail</span>
+            <div class="min-w-0">
               <p class="font-label-sm text-label-sm text-on-primary/60 uppercase">E-mail</p>
-              <p class="font-body-md text-body-md">climajanauba@gmail.com</p>
+              <p class="font-body-md text-body-md break-all">climajanauba@gmail.com</p>
             </div>
           </div>
           <div class="flex items-start gap-4">
-            <span class="material-symbols-outlined text-secondary-fixed-dim mt-1">call</span>
-            <div>
+            <span class="material-symbols-outlined text-secondary-fixed-dim mt-1 shrink-0">call</span>
+            <div class="min-w-0">
               <p class="font-label-sm text-label-sm text-on-primary/60 uppercase">Telefone</p>
               <p class="font-body-md text-body-md">(38) 99728-8979</p>
             </div>
@@ -356,7 +372,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="mt-20 py-10 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+    <footer class="mt-12 sm:mt-20 py-8 sm:py-10 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
       <p class="font-label-sm text-label-sm text-on-surface-variant">© 2026 ClimaJanaúba - Monitoramento Climático Inteligente. Todos os direitos reservados.</p>
       <div class="flex gap-6">
         <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">PRIVACIDADE</a>
@@ -421,8 +437,30 @@
         // Logic can be added here
       });
     });
+
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!btn || !menu || !icon) return;
+      const closeMenu = () => {
+        menu.classList.add('hidden');
+        icon.textContent = 'menu';
+        btn.setAttribute('aria-expanded', 'false');
+      };
+      btn.addEventListener('click', () => {
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) closeMenu();
+        else {
+          menu.classList.remove('hidden');
+          icon.textContent = 'close';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+      window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMenu(); });
+    })();
   </script>
-</body>
 <!-- VLibras Widget -->
 <div vw class="enabled">
     <div vw-access-button class="active"></div>
@@ -435,5 +473,6 @@
     new window.VLibras.Widget('https://vlibras.gov.br/app');
 </script>
 <!-- Fim do VLibras Widget -->
+</body>
 
 </html>

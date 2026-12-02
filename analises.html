@@ -39,14 +39,14 @@
     </style>
 </head>
 
-<body class="flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen overflow-x-clip">
 
     <!-- NAVBAR PADRONIZADA -->
     <header class="fixed top-0 left-0 w-full h-20 bg-surface/80 backdrop-blur-md border-b border-outline-variant z-[100]">
-        <nav class="flex justify-between items-center w-full px-gutter max-w-container-max-width mx-auto h-full">
+        <nav class="flex justify-between items-center w-full px-4 sm:px-gutter max-w-container-max-width mx-auto h-full">
             <div class="flex items-center gap-2">
                 <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
-                <span class="text-headline-md font-bold text-primary">ClimaJanaúba</span>
+                <span class="text-xl sm:text-headline-md font-bold text-primary">ClimaJanaúba</span>
             </div>
             <div class="hidden md:flex items-center gap-6 text-sm absolute left-1/2 -translate-x-1/2">
                 <a class="text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
@@ -57,21 +57,35 @@
                 <a class="text-on-surface-variant hover:text-secondary transition-colors" href="documentacao.html">Sobre</a>
                 <a class="text-on-surface-variant hover:text-secondary transition-colors" href="equipe.html">Contato</a>
             </div>
+            <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-primary hover:bg-surface-container-low transition-colors">
+                <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+            </button>
         </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-outline-variant shadow-lg px-4 py-4">
+            <div class="flex flex-col gap-1 text-sm">
+                <a class="text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="index.html">Home</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="dashboards.html">Dashboard</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="historico.html">Histórico</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="alertas.html">Alertas</a>
+                <a class="bg-secondary/10 text-secondary font-bold rounded-lg px-3 py-2.5" href="analises.html">Análises</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="documentacao.html">Sobre</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="equipe.html">Contato</a>
+            </div>
+        </div>
     </header>
 
     <div class="h-20"></div>
 
-    <main class="w-full px-gutter max-w-container-max-width mx-auto pt-8 pb-10 flex-1">
+    <main class="w-full px-4 sm:px-gutter max-w-container-max-width mx-auto pt-6 sm:pt-8 pb-10 flex-1">
 
         <!-- =====================================================
              FILTRO UNIVERSAL DE ANÁLISES (IGUAL AO HISTÓRICO)
         ====================================================== -->
-        <section class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-5 mb-8">
+        <section class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-4 sm:p-5 mb-6 sm:mb-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
 
                 <!-- PERÍODO -->
-                <div class="md:col-span-3">
+                <div class="md:col-span-3 min-w-0">
                     <label for="periodoAnalise"
                            class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest mb-2 block">
                         Período
@@ -85,23 +99,23 @@
                 </div>
 
                 <!-- DATA INICIAL -->
-                <div class="md:col-span-3">
+                <div class="md:col-span-3 min-w-0">
                     <label for="dataInicial"
                            class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest mb-2 block">
                         Data Inicial
                     </label>
                     <input id="dataInicial" type="date" disabled
-                           class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
+                           class="w-full min-w-0 bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
                 </div>
 
                 <!-- DATA FINAL -->
-                <div class="md:col-span-3">
+                <div class="md:col-span-3 min-w-0">
                     <label for="dataFinal"
                            class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest mb-2 block">
                         Data Final
                     </label>
                     <input id="dataFinal" type="date" disabled
-                           class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
+                           class="w-full min-w-0 bg-surface border border-outline-variant rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-secondary">
                 </div>
 
                 <!-- BOTÃO -->
@@ -119,40 +133,40 @@
         </section>
 
         <!-- Métricas Rápidas -->
-        <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div class="bg-surface-container-lowest p-5 rounded-2xl soft-shadow border border-outline-variant/20">
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <div class="bg-surface-container-lowest p-4 sm:p-5 rounded-2xl soft-shadow border border-outline-variant/20">
                 <p class="text-[9px] font-black uppercase text-on-surface-variant tracking-widest mb-1">Média</p>
-                <h3 id="temp-media" class="text-2xl font-black text-primary">—</h3>
+                <h3 id="temp-media" class="text-xl sm:text-2xl font-black text-primary">—</h3>
             </div>
-            <div class="bg-surface-container-lowest p-5 rounded-2xl soft-shadow border border-outline-variant/20 border-l-4 border-l-error">
+            <div class="bg-surface-container-lowest p-4 sm:p-5 rounded-2xl soft-shadow border border-outline-variant/20 border-l-4 border-l-error">
                 <p class="text-[9px] font-black uppercase text-error tracking-widest mb-1">Máxima</p>
-                <h3 id="temp-maxima" class="text-2xl font-black text-primary">—</h3>
+                <h3 id="temp-maxima" class="text-xl sm:text-2xl font-black text-primary">—</h3>
             </div>
-            <div class="bg-surface-container-lowest p-5 rounded-2xl soft-shadow border border-outline-variant/20 border-l-4 border-l-secondary">
+            <div class="bg-surface-container-lowest p-4 sm:p-5 rounded-2xl soft-shadow border border-outline-variant/20 border-l-4 border-l-secondary">
                 <p class="text-[9px] font-black uppercase text-secondary tracking-widest mb-1">Mínima</p>
-                <h3 id="temp-minima" class="text-2xl font-black text-primary">—</h3>
+                <h3 id="temp-minima" class="text-xl sm:text-2xl font-black text-primary">—</h3>
             </div>
-            <div class="bg-surface-container-lowest p-5 rounded-2xl soft-shadow border border-outline-variant/20">
+            <div class="bg-surface-container-lowest p-4 sm:p-5 rounded-2xl soft-shadow border border-outline-variant/20">
                 <p class="text-[9px] font-black uppercase text-on-surface-variant tracking-widest mb-1">Total Chuva</p>
-                <h3 id="chuva-mes" class="text-2xl font-black text-primary">—</h3>
+                <h3 id="chuva-mes" class="text-xl sm:text-2xl font-black text-primary">—</h3>
             </div>
         </section>
 
         <!-- Seção de Gráficos -->
-        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 sm:mb-8">
             <!-- Temperatura -->
-            <div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-2xl soft-shadow border border-outline-variant/20">
-                <div class="flex justify-between items-center mb-6 flex-wrap gap-3">
-                    <h4 class="text-lg font-black text-primary uppercase">Curva Térmica</h4>
+            <div class="lg:col-span-2 bg-surface-container-lowest p-4 sm:p-6 rounded-2xl soft-shadow border border-outline-variant/20">
+                <div class="flex justify-between items-center mb-4 sm:mb-6 flex-wrap gap-3">
+                    <h4 class="text-base sm:text-lg font-black text-primary uppercase">Curva Térmica</h4>
                     <span id="labelPeriodoGrafico"
                           class="text-[9px] font-bold bg-secondary/10 text-secondary px-2 py-0.5 rounded-full uppercase">
                         Últimas 24h
                     </span>
                 </div>
-                <div class="h-72 relative">
+                <div class="h-60 sm:h-72 relative">
                     <canvas id="mainTempChart"></canvas>
                     <div id="emptyTempChart"
-                         class="hidden absolute inset-0 flex flex-col items-center justify-center text-center bg-error-container/30 rounded-xl border border-error/20 p-6">
+                         class="hidden absolute inset-0 flex flex-col items-center justify-center text-center bg-error-container/30 rounded-xl border border-error/20 p-4 sm:p-6">
                         <span class="material-symbols-outlined text-4xl text-error mb-2">error</span>
                         <p id="emptyTempMsg" class="font-bold text-sm text-error">
                             Nenhum lançamento encontrado no período selecionado.
@@ -165,35 +179,35 @@
             </div>
 
             <!-- Resumo Lateral -->
-            <div class="bg-surface-container-lowest p-6 rounded-2xl soft-shadow border border-outline-variant/20 flex flex-col justify-between">
-                <h4 class="text-lg font-black text-primary uppercase mb-6">Insights</h4>
-                <div class="space-y-6">
+            <div class="bg-surface-container-lowest p-4 sm:p-6 rounded-2xl soft-shadow border border-outline-variant/20 flex flex-col justify-between">
+                <h4 class="text-base sm:text-lg font-black text-primary uppercase mb-4 sm:mb-6">Insights</h4>
+                <div class="space-y-5 sm:space-y-6">
                     <div class="flex items-center gap-4">
-                        <div class="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600"><span class="material-symbols-outlined text-sm">thermostat_auto</span></div>
-                        <div><p class="text-[16px] font-black uppercase text-on-surface-variant">Amplitude</p><p id="resumo-temp" class="text-sm font-bold text-primary">—</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 shrink-0"><span class="material-symbols-outlined text-sm">thermostat_auto</span></div>
+                        <div class="min-w-0"><p class="text-[14px] sm:text-[16px] font-black uppercase text-on-surface-variant">Amplitude</p><p id="resumo-temp" class="text-sm font-bold text-primary">—</p></div>
                     </div>
                     <div class="flex items-center gap-4">
-                        <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600"><span class="material-symbols-outlined text-sm">humidity_mid</span></div>
-                        <div><p class="text-[16px] font-black uppercase text-on-surface-variant">Umid. Média</p><p id="resumo-umidade" class="text-sm font-bold text-primary">—</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 shrink-0"><span class="material-symbols-outlined text-sm">humidity_mid</span></div>
+                        <div class="min-w-0"><p class="text-[14px] sm:text-[16px] font-black uppercase text-on-surface-variant">Umid. Média</p><p id="resumo-umidade" class="text-sm font-bold text-primary">—</p></div>
                     </div>
                     <div class="flex items-center gap-4">
-                        <div class="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600"><span class="material-symbols-outlined text-sm">compress</span></div>
-                        <div><p class="text-[16px] font-black uppercase text-on-surface-variant">Pres. Média</p><p id="resumo-pressao" class="text-sm font-bold text-primary">—</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0"><span class="material-symbols-outlined text-sm">compress</span></div>
+                        <div class="min-w-0"><p class="text-[14px] sm:text-[16px] font-black uppercase text-on-surface-variant">Pres. Média</p><p id="resumo-pressao" class="text-sm font-bold text-primary">—</p></div>
                     </div>
                 </div>
-                <div class="mt-8 pt-4 border-t border-outline-variant/10 text-[13px] text-on-surface-variant italic">Cálculos baseados no histórico do banco de dados.</div>
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-outline-variant/10 text-[13px] text-on-surface-variant italic">Cálculos baseados no histórico do banco de dados.</div>
             </div>
         </section>
 
         <!-- Precipitação e Relatórios -->
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Gráfico de Chuva -->
-            <div class="bg-surface-container-lowest p-6 rounded-2xl soft-shadow border border-outline-variant/20">
-                <h4 class="text-md font-black text-primary uppercase mb-6">Volume de Chuva no Período</h4>
-                <div class="h-64 relative">
+            <div class="bg-surface-container-lowest p-4 sm:p-6 rounded-2xl soft-shadow border border-outline-variant/20">
+                <h4 class="text-md font-black text-primary uppercase mb-4 sm:mb-6">Volume de Chuva no Período</h4>
+                <div class="h-56 sm:h-64 relative">
                     <canvas id="rainBarChart"></canvas>
                     <div id="emptyRainChart"
-                         class="hidden absolute inset-0 flex flex-col items-center justify-center text-center bg-error-container/30 rounded-xl border border-error/20 p-6">
+                         class="hidden absolute inset-0 flex flex-col items-center justify-center text-center bg-error-container/30 rounded-xl border border-error/20 p-4 sm:p-6">
                         <span class="material-symbols-outlined text-4xl text-error mb-2">cloud_off</span>
                         <p id="emptyRainMsg" class="font-bold text-sm text-error">
                             Nenhum lançamento encontrado no período selecionado.
@@ -206,13 +220,13 @@
             </div>
 
             <!-- Relatório -->
-            <div class="bg-[#0f172a] p-6 rounded-2xl shadow-xl relative overflow-hidden group">
+            <div class="bg-[#0f172a] p-5 sm:p-6 rounded-2xl shadow-xl relative overflow-hidden group">
                 <div class="relative z-10 h-full flex flex-col justify-between">
                     <div>
                         <h4 class="text-xl font-black text-secondary-fixed mb-2 uppercase italic">Relatórios Acadêmicos</h4>
                         <p class="text-white/60 text-sm leading-relaxed">Baixe o compilado estatístico para fins de pesquisa e monitoramento do campus.</p>
                     </div>
-                    <div class="flex gap-3 mt-6">
+                    <div class="flex flex-col sm:flex-row gap-3 mt-6">
                         <button id="btnPDFAnalises" class="flex-1 py-3 bg-secondary text-white font-bold text-[10px] rounded-xl uppercase hover:scale-[1.02] transition-all">PDF Detalhado</button>
                         <button id="btnCSVAnalises" class="flex-1 py-3 bg-white/10 border border-white/20 text-white font-bold text-[10px] rounded-xl uppercase hover:bg-white/20 transition-all">Planilha CSV</button>
                     </div>
@@ -225,7 +239,7 @@
 
     <!-- FOOTER -->
     <footer class="bg-surface-container-low border-t border-outline-variant py-8 mt-10">
-        <div class="max-w-container-max-width mx-auto px-gutter flex flex-col md:flex-row justify-between items-center text-on-surface-variant text-xs italic">
+        <div class="max-w-container-max-width mx-auto px-4 sm:px-gutter flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left text-on-surface-variant text-xs italic">
             <p>© 2026 ClimaJanaúba - Monitoramento Climático Inteligente. Todos os direitos reservados.</p>
             <div class="flex gap-4">
                 <a href="#" class="hover:text-primary transition-colors">PRIVACIDADE</a>
@@ -424,18 +438,25 @@
                 responsive: true,
                 maintainAspectRatio: false,
                 animation: false,
+                layout: {
+                    padding: { top: 20 }
+                },
                 plugins: {
                     legend: { display: false },
                     datalabels: {
                         color: '#1e3a8a',
                         anchor: 'end',
                         align: 'top',
+                        clamp: true,
                         font: { weight: 'bold', size: 10 },
                         formatter: (v) => v > 0 ? v.toFixed(1) + 'mm' : ''
                     }
                 },
                 scales: {
-                    x: { grid: { display: false } },
+                    x: {
+                        grid: { display: false },
+                        ticks: { maxTicksLimit: 7, font: { size: 10 } }
+                    },
                     y: { display: false, beginAtZero: true }
                 }
             }
@@ -866,6 +887,30 @@
 
         document.getElementById("btnCSVAnalises").addEventListener("click", exportarCSVAnalises);
         document.getElementById("btnPDFAnalises").addEventListener("click", exportarPDFAnalises);
+    </script>
+    <script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!btn || !menu || !icon) return;
+            const closeMenu = () => {
+                menu.classList.add('hidden');
+                icon.textContent = 'menu';
+                btn.setAttribute('aria-expanded', 'false');
+            };
+            btn.addEventListener('click', () => {
+                const isOpen = !menu.classList.contains('hidden');
+                if (isOpen) closeMenu();
+                else {
+                    menu.classList.remove('hidden');
+                    icon.textContent = 'close';
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+            menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+            window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMenu(); });
+        })();
     </script>
     <!-- VLibras Widget -->
 <div vw class="enabled">

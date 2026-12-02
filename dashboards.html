@@ -133,17 +133,17 @@ body {
 </head>
 
 
-<body class="flex min-h-screen">
+<body class="flex flex-col min-h-screen overflow-x-clip">
 
 <!-- ========================================================= -->
 <!-- NAVBAR -->
 <!-- ========================================================= -->
 
 <header class="fixed top-0 left-0 w-full h-20 bg-surface/80 backdrop-blur-md border-b border-outline-variant z-[100]">
-    <nav class="flex justify-between items-center w-full px-gutter max-w-container-max-width mx-auto h-full">
+    <nav class="flex justify-between items-center w-full px-4 sm:px-gutter max-w-container-max-width mx-auto h-full">
         <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">eco</span>
-            <span class="text-headline-md font-bold text-primary">ClimaJanaúba</span>
+            <span class="text-xl sm:text-headline-md font-bold text-primary">ClimaJanaúba</span>
         </div>
 
         <div class="hidden md:flex items-center gap-6 text-sm absolute left-1/2 -translate-x-1/2">
@@ -155,7 +155,23 @@ body {
             <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="documentacao.html">Sobre</a>
             <a class="font-label-md text-on-surface-variant hover:text-secondary transition-colors" href="equipe.html">Contato</a>
         </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-primary hover:bg-surface-container-low transition-colors">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
+        </button>
     </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-outline-variant shadow-lg px-4 py-4">
+        <div class="flex flex-col gap-1 text-sm">
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="index.html">Home</a>
+            <a class="font-label-md bg-secondary/10 text-secondary font-bold rounded-lg px-3 py-2.5" href="dashboards.html">Dashboard</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="historico.html">Histórico</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="alertas.html">Alertas</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="analises.html">Análises</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="documentacao.html">Sobre</a>
+            <a class="font-label-md text-on-surface-variant hover:bg-surface-container-low hover:text-secondary rounded-lg px-3 py-2.5 transition-colors" href="equipe.html">Contato</a>
+        </div>
+    </div>
 </header>
 
 
@@ -163,19 +179,19 @@ body {
 <!-- MAIN -->
 <!-- ========================================================= -->
 
-<main class="flex-1 pt-28 px-10 pb-10 bg-background min-h-screen">
+<main class="flex-1 pt-24 sm:pt-28 px-4 sm:px-6 md:px-10 pb-10 bg-background min-h-screen">
 <div class="max-w-[1440px] mx-auto">
 
 <!-- HEADER DO DASHBOARD -->
-<header class="flex justify-between items-end mb-8">
+<header class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-6 sm:mb-8">
     <div>
-        <h1 class="text-4xl font-black text-primary"> Dashboard </h1>
-        <p class="font-body-md text-body-md text-on-surface-variant">
+        <h1 class="text-3xl sm:text-4xl font-black text-primary"> Dashboard </h1>
+        <p class="font-body-md text-sm sm:text-body-md text-on-surface-variant">
             Acompanhe os dados em tempo real da estação meteorológica.
         </p>
     </div>
 
-    <div class="flex flex-col items-end gap-2">
+    <div class="flex flex-col items-start sm:items-end gap-2">
         <div id="statusBadge" class="flex items-center gap-2 bg-secondary-container/30 px-3 py-1 rounded-full border border-secondary/20">
             <span id="statusDot" class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
             <span id="statusText" class="font-label-sm text-label-sm text-secondary">Carregando...</span>
@@ -189,7 +205,7 @@ body {
 
 
 <!-- CARDS DE RESUMO -->
-<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
 
     <!-- TEMPERATURA -->
     <div class="bg-surface-container-lowest p-card-padding rounded-xl soft-shadow border border-outline-variant/30 group hover:-translate-y-1 transition-all">
@@ -200,8 +216,8 @@ body {
             <span id="temperatureChange" class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">—</span>
         </div>
         <div class="flex flex-col">
-            <span id="temperatureValue" class="font-display-lg text-display-lg text-on-surface">
-                -- <span class="text-headline-md font-normal">°C</span>
+            <span id="temperatureValue" class="font-display-lg text-3xl sm:text-display-lg text-on-surface">
+                -- <span class="text-xl sm:text-headline-md font-normal">°C</span>
             </span>
             <span class="font-label-md text-label-md text-on-surface-variant uppercase text-xs">Temperatura</span>
         </div>
@@ -216,8 +232,8 @@ body {
             <span id="humidityChange" class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">—</span>
         </div>
         <div class="flex flex-col">
-            <span id="humidityValue" class="font-display-lg text-display-lg text-on-surface">
-                -- <span class="text-headline-md font-normal">%</span>
+            <span id="humidityValue" class="font-display-lg text-3xl sm:text-display-lg text-on-surface">
+                -- <span class="text-xl sm:text-headline-md font-normal">%</span>
             </span>
             <span class="font-label-md text-label-md text-on-surface-variant uppercase text-xs">Umidade</span>
         </div>
@@ -232,8 +248,8 @@ body {
             <span id="rainChange" class="text-secondary font-label-sm text-label-sm flex items-center gap-1">—</span>
         </div>
         <div class="flex flex-col">
-            <span id="rainValue" class="font-display-lg text-display-lg text-on-surface">
-                -- <span class="text-headline-md font-normal">mm</span>
+            <span id="rainValue" class="font-display-lg text-3xl sm:text-display-lg text-on-surface">
+                -- <span class="text-xl sm:text-headline-md font-normal">mm</span>
             </span>
             <span class="font-label-md text-label-md text-on-surface-variant uppercase text-xs">Chuva</span>
         </div>
@@ -248,8 +264,8 @@ body {
             <span id="pressureChange" class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">—</span>
         </div>
         <div class="flex flex-col">
-            <span id="pressureValue" class="font-display-lg text-display-lg text-on-surface">
-                -- <span class="text-headline-md font-normal">hPa</span>
+            <span id="pressureValue" class="font-display-lg text-3xl sm:text-display-lg text-on-surface">
+                -- <span class="text-xl sm:text-headline-md font-normal">hPa</span>
             </span>
             <span class="font-label-md text-label-md text-on-surface-variant uppercase text-xs">Pressão</span>
         </div>
@@ -261,42 +277,42 @@ body {
 <!-- GRÁFICOS -->
 <section class="grid grid-cols-12 gap-6 mb-8">
 
-    <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-6">
-        <div class="flex justify-between items-center mb-6">
+    <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
             <div>
-                <h3 class="font-headline-md text-headline-md text-on-surface">Análise de Dados</h3>
+                <h3 class="font-headline-md text-xl sm:text-headline-md text-on-surface">Análise de Dados</h3>
                 <span id="chartPeriodInfo" class="text-xs text-on-surface-variant"></span>
             </div>
-            <div class="flex bg-surface-container-low p-1 rounded-xl gap-1">
+            <div class="flex bg-surface-container-low p-1 rounded-xl gap-1 self-start sm:self-auto">
                 <button id="btn24h" class="px-4 py-2 text-xs font-bold rounded-lg bg-secondary text-white transition-all">24 HORAS</button>
                 <button id="btn7d" class="px-4 py-2 text-xs font-bold rounded-lg text-on-surface-variant hover:bg-surface-variant transition-all">7 DIAS</button>
             </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
-            <div class="h-48 relative flex flex-col">
+            <div class="h-52 sm:h-48 relative flex flex-col">
                 <span class="font-label-sm text-label-sm text-on-surface-variant mb-2 italic">Temperatura (°C)</span>
                 <div class="flex-1 w-full bg-surface-container-low rounded-lg relative overflow-hidden">
                     <canvas id="chartTemp"></canvas>
                 </div>
             </div>
 
-            <div class="h-48 relative flex flex-col">
+            <div class="h-52 sm:h-48 relative flex flex-col">
                 <span class="font-label-sm text-label-sm text-on-surface-variant mb-2 italic">Umidade (%)</span>
                 <div class="flex-1 w-full bg-surface-container-low rounded-lg relative overflow-hidden">
                     <canvas id="chartUmid"></canvas>
                 </div>
             </div>
 
-            <div class="h-48 relative flex flex-col">
+            <div class="h-52 sm:h-48 relative flex flex-col">
                 <span class="font-label-sm text-label-sm text-on-surface-variant mb-2 italic">Pressão (hPa)</span>
                 <div class="flex-1 w-full bg-surface-container-low rounded-lg relative overflow-hidden">
                     <canvas id="chartPres"></canvas>
                 </div>
             </div>
 
-            <div class="h-48 relative flex flex-col">
+            <div class="h-52 sm:h-48 relative flex flex-col">
                 <span class="font-label-sm text-label-sm text-on-surface-variant mb-2 italic">Chuva (mm)</span>
                 <div class="flex-1 w-full bg-surface-container-low rounded-lg relative overflow-hidden">
                     <canvas id="chartChuva"></canvas>
@@ -310,8 +326,8 @@ body {
     <!-- ÚLTIMAS MEDIÇÕES -->
     <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
 
-        <div class="flex-1 bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-6">
-            <h3 class="font-headline-md text-headline-md text-on-surface mb-6">Últimas medições</h3>
+        <div class="flex-1 bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 p-4 sm:p-6">
+            <h3 class="font-headline-md text-xl sm:text-headline-md text-on-surface mb-4 sm:mb-6">Últimas medições</h3>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left">
@@ -335,7 +351,7 @@ body {
 
 
         <!-- LOCALIZAÇÃO -->
-        <div class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 overflow-hidden h-[300px] flex flex-col">
+        <div class="bg-surface-container-lowest rounded-xl soft-shadow border border-outline-variant/30 overflow-hidden h-[260px] sm:h-[300px] flex flex-col">
             <div class="flex-1 relative">
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.662219766943!2d-43.36716302527464!3d-15.768998322329411!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x753dbca99b7b745%3A0xcfa92e395a377b92!2sIFNMG%20-%20Campus%20Avan%C3%A7ado%20Jana%C3%BAba%20(Novo%20Pr%C3%A9dio)!5e0!3m2!1spt-BR!2sbr!4v1786916479398!5m2!1spt-BR!2sbr"
@@ -352,7 +368,7 @@ body {
 
 
 <!-- FOOTER -->
-<footer class="mt-section-margin py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 italic text-sm">
+<footer class="mt-section-margin py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left italic text-sm">
     <p class="text-on-surface-variant opacity-70">
         © 2026 ClimaJanaúba - Monitoramento Climático Inteligente. Todos os direitos reservados.
     </p>
@@ -666,10 +682,10 @@ function renderizarDashboard() {
     if (!todasLeituras.length) {
         atualizarStatusLancamento(null);
 
-        tempValEl.innerHTML = `-- <span class="text-headline-md font-normal">°C</span>`;
-        umidValEl.innerHTML = `-- <span class="text-headline-md font-normal">%</span>`;
-        presValEl.innerHTML = `-- <span class="text-headline-md font-normal">hPa</span>`;
-        rainValEl.innerHTML = `-- <span class="text-headline-md font-normal">mm</span>`;
+        tempValEl.innerHTML = `-- <span class="text-xl sm:text-headline-md font-normal">°C</span>`;
+        umidValEl.innerHTML = `-- <span class="text-xl sm:text-headline-md font-normal">%</span>`;
+        presValEl.innerHTML = `-- <span class="text-xl sm:text-headline-md font-normal">hPa</span>`;
+        rainValEl.innerHTML = `-- <span class="text-xl sm:text-headline-md font-normal">mm</span>`;
 
         tempEl.textContent = umidEl.textContent = presEl.textContent = chuvaEl.textContent = "—";
         tableBody.innerHTML = `
@@ -693,10 +709,10 @@ function renderizarDashboard() {
     const atual = todasLeituras[todasLeituras.length - 1];
     const anterior = todasLeituras.length >= 2 ? todasLeituras[todasLeituras.length - 2] : null;
 
-    tempValEl.innerHTML = `${atual.temperatura.toFixed(1)}<span class="text-headline-md font-normal">°C</span>`;
-    umidValEl.innerHTML = `${atual.umidade.toFixed(0)}<span class="text-headline-md font-normal">%</span>`;
-    presValEl.innerHTML = `${atual.pressao.toFixed(0)}<span class="text-headline-md font-normal">hPa</span>`;
-    rainValEl.innerHTML = `${atual.chuva.toFixed(1)}<span class="text-headline-md font-normal">mm</span>`;
+    tempValEl.innerHTML = `${atual.temperatura.toFixed(1)}<span class="text-xl sm:text-headline-md font-normal">°C</span>`;
+    umidValEl.innerHTML = `${atual.umidade.toFixed(0)}<span class="text-xl sm:text-headline-md font-normal">%</span>`;
+    presValEl.innerHTML = `${atual.pressao.toFixed(0)}<span class="text-xl sm:text-headline-md font-normal">hPa</span>`;
+    rainValEl.innerHTML = `${atual.chuva.toFixed(1)}<span class="text-xl sm:text-headline-md font-normal">mm</span>`;
 
     atualizarStatusLancamento(atual.dataMs);
 
@@ -860,6 +876,30 @@ btn7d.onclick = () => {
     renderizarDashboard();
 };
 
+</script>
+<script>
+(function () {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('mobile-menu-icon');
+    if (!btn || !menu || !icon) return;
+    const closeMenu = () => {
+        menu.classList.add('hidden');
+        icon.textContent = 'menu';
+        btn.setAttribute('aria-expanded', 'false');
+    };
+    btn.addEventListener('click', () => {
+        const isOpen = !menu.classList.contains('hidden');
+        if (isOpen) closeMenu();
+        else {
+            menu.classList.remove('hidden');
+            icon.textContent = 'close';
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMenu(); });
+})();
 </script>
 <!-- VLibras Widget -->
 <div vw class="enabled">
